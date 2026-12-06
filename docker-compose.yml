@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      MONGODB_URI: mongodb://mongo:27017/codecollab
+      DEBUGGER_URL: http://debugger:8001
+      EXECUTION_TIMEOUT_MS: 4000
+    depends_on:
+      mongo:
+        condition: service_healthy
+      debugger:
+        condition: service_started
+  debugger:
+    build: ./debugger
+    environment:
+      DEBUGGER_PORT: 8001
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
+      AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  mongo-data:

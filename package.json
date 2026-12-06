@@ -1,0 +1,28 @@
+{
+  "name": "codecollab-ai",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n WEB,API,DEBUG -c cyan,green,magenta \"npm run dev -w client\" \"npm run dev -w server\" \"npm run dev:debugger\"",
+    "dev:debugger": "python3 debugger/app.py",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm run test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  }
+}
